@@ -1,5 +1,5 @@
 from modulos.persistencia import cargar_datos
-from modulos.gestion import registrar_cliente, registrar_moto
+from modulos.gestion import registrar_cliente, registrar_moto, crear_orden
 
 def mostrar_menu():
     print("\n==========================================")
@@ -7,6 +7,7 @@ def mostrar_menu():
     print("==========================================")
     print("1. Registrar cliente")
     print("2. Registrar motocicleta")
+    print("3. Crear orden de servicio")
     print("5. Salir")
     print("==========================================")
 
@@ -21,6 +22,8 @@ def main():
             registrar_cliente(datos)
         elif opcion == "2":
             registrar_moto(datos)
+        elif opcion == "3":
+            crear_orden(datos)
         elif opcion == "5":
             print("Cerrando el sistema. ¡Hasta pronto!")
             break

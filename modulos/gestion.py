@@ -1,6 +1,8 @@
 from modulos.persistencia import guardar_datos
 from modulos.validaciones import cedula_existe, validar_formato_placa, placa_existe
 
+MECANICOS = ["Carlos", "Andrés", "Mateo"]
+
 def registrar_cliente(datos):
     print("\n--- REGISTRAR NUEVO CLIENTE ---")
     cedula = input("Ingrese la cédula del cliente: ").strip()
@@ -56,3 +58,36 @@ def registrar_moto(datos):
     datos["motos"].append(nueva_moto)
     guardar_datos(datos)
     print(f"Motocicleta de placa '{placa}' registrada correctamente.")
+
+def crear_orden(datos):
+    print("\n--- CREAR ORDEN DE SERVICIO ---")
+    placa = input("Ingrese la placa de la moto: ").strip().upper()
+    if not placa_existe(datos, placa):
+        print("Error: La placa no está registrada en el sistema. Registre la moto primero.")
+        return
+
+    falla = input("Describa qué le pasa a la moto: ").strip()
+
+    print("\nSeleccione el mecánico asignado:")
+    for i, mecanico in enumerate(MECANICOS, start=1):
+        print(f"{i}. {mecanico}")
+
+    opcion = input("Opción (1-3): ").strip()
+    if opcion not in ["1", "2", "3"]:
+        print("Error: Opción de mecánico inválida. Orden cancelada.")
+        return
+
+    mecanico_asignado = MECANICOS[int(opcion) - 1]
+    numero_orden = len(datos["ordenes"]) + 1
+
+    nueva_orden = {
+        "id_orden": numero_orden,
+        "placa": placa,
+        "falla": falla,
+        "mecanico": mecanico_asignado,
+        "estado": "Recibida"
+    }
+
+    datos["ordenes"].append(nueva_orden)
+    guardar_datos(datos)
+    print(f"Orden #{numero_orden} creada para la placa {placa}. Estado inicial: Recibida.")
