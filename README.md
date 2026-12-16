@@ -12,18 +12,19 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 # DOCUMENTACION 
 
 ---
+| Código | Categoría / Módulo         | Épica                          | Descripción                                                                                                    | Prioridad |
+| ------ | -------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------- | --------- |
+| E1     | Registro y administración  | Gestión de clientes            | Registrar y consultar los datos personales de los clientes.                                                    | ALTA      |
+| E2     | Registro y administración  | Gestión de motocicletas        | Registrar motos, validar placas y asociarlas a sus propietarios.                                               | ALTA      |
+| E3     | Operación del taller       | Gestión de órdenes de servicio | Registrar el ingreso de motocicletas, describir fallas y asignar mecánicos.                                    | ALTA      |
+| E4     | Operación del taller       | Seguimiento de reparaciones    | Consultar y actualizar los estados de las motocicletas durante el proceso de reparación.                       | ALTA      |
+| E5     | Gestión económica          | Repuestos y facturación        | Registrar repuestos utilizados, cantidades, precios y mano de obra para calcular los totales.                  | MEDIA     |
+| E6     | Consulta y seguimiento     | Historial de motocicletas      | Consultar los servicios y reparaciones anteriores de cada motocicleta.                                         | MEDIA     |
+| E7     | Gestión administrativa     | Reportes del taller            | Consultar ingresos, entregas, facturación diaria y motocicletas pendientes por más de tres días.               | BAJA      |
+| E8     | Gestión tecnológica        | Almacenamiento de información  | Guardar y conservar la información del sistema mediante archivos JSON, sin perder datos al cerrar el programa. | ALTA      |
+| E9     | Seguridad y administración | Control de usuarios y permisos | Gestionar los permisos de Laura, los mecánicos y Don Hernán según sus responsabilidades.                       | MEDIA     |
 
-| CÓDIGO | EPICA | DESCRIPCIÓN | Prioridad |
-| --- | --- | --- | --- |
-| E1 | Gestión de clientes | Registrar clientes | `ALTA` |
-| E2 | Gestión de motocicletas | Registrar motos, validar placas y asociarlas a un mecánico. | `ALTA` |
-| E3 | Órdenes de servicio | Registrar el ingreso de las motos y asignarlas a un mecánico. | `ALTA` |
-| E4 | Seguimiento de reparaciones | Consultar y actualizar el estado de las motos por placas. | `ALTA` |
-| E5 | Repuestos y facturación | Registrar repuestos, mano de obra y calcular totales. | `MEDIA` |
-| E6 | Historial de motocicletas | Consultar los servicios anteriores de cada moto. | `MEDIA` |
-| E7 | Reportes | Consultar ingresos, entregas y facturación diaria. | `BAJA` |
-| E8 | Almacenamiento | Almacenar la información registrada en el sistema. | `ALTA` |
-| E9 | Control de usuario | Control de permisos por rol | `MEDIA` |
+
 
 ## HISTORIA DE USUARIO
 
@@ -39,7 +40,7 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 
 #### **Criterios de aceptación**
 
-1.  ****Dado que registró el cliente, el sistema pide nombre, cédula y celular, y no permite guardar si falta alguno.
+1. Dado que registró el cliente, el sistema pide nombre, cédula y celular, y no permite guardar si falta alguno.
 2. Dado que registró una moto, el sistema pide placa, marca, modelo y kilometraje de ingreso y la asocia a un cliente existente.
 3. Dado que escribo una placa que no cumple el formato colombiano (3 letras, 2 números y 1 letra, por ejemplo ABC12D), el sistema rechaza el dato con un mensaje claro y me deja corregirlo.
 4. Dado que intento registrar una placa que ya existe, el sistema no la guarda y me informa que esa moto ya está registrada.
@@ -55,3 +56,31 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 - **Estimable:** Alcance acotado (dos entidades, validaciones y persistencia).
 - **Pequeña (Small):** cabe en el sprint junto con las otras dos.
 - **Testeable:** Cada criterio se puede probar con datos válidos e inválidos.
+
+#### HU-02 · Abrir orden de servicio y asignar mecánico
+
+**Como** recepcionista del mostrador (Laura)
+
+**Quiero** abrir una orden de servicio para una moto registrada, describiendo la falla y asignándola a uno de los tres mecánicos.
+
+**Para** que nadie tenga dudas de qué moto tiene cada mecánico y el trabajo quede formalmente registrado desde que la moto llega.
+
+#### **Criterios de aceptación**
+
+1.  Dado que selecciono una moto registrada (por placa), el sistema me permite crear una orden con la descripción del problema y la fecha de ingreso automática**.**
+2. Dado que abro la orden, el sistema me obliga a asignarla a uno de los tres mecánicos, y no permite guardarla sin mecánico.
+3. Dado que se crea la orden, su estado inicial es **"Recibida"**.
+4. Dado que intento abrir una orden para una placa que no está registrada, el sistema me avisa con un mensaje claro y me ofrece registrar primero la moto.
+5. Dado que cierro y vuelvo a abrir el programa, la orden y su mecánico asignado se conservan.
+
+**Prioridad**: Alta - **Estimación:** 5 puntos
+
+#### Chequeo INVEST
+
+- **Independiente:** Solo requiere que exista una moto (HU-01), sin acoplarse al resto del flujo.
+- **Negociable:** La forma de elegir al mecánico (lista enumerada, nombre) se puede discutir.
+- **Valiosa:** Resuelve el "nadie sabe qué mecánico tiene cada moto".
+- **Estimable:** Una entidad nueva con reglas simples.
+- **Pequeña:** No incluye repuestos, cobros ni cambios de estado.
+- **Testeable:** Se verifica con órdenes con y sin mecánico y con placas existentes e inexistentes.
+
