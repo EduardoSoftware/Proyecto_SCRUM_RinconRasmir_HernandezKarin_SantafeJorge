@@ -91,3 +91,35 @@ def crear_orden(datos):
     datos["ordenes"].append(nueva_orden)
     guardar_datos(datos)
     print(f"Orden #{numero_orden} creada para la placa {placa}. Estado inicial: Recibida.")
+
+def consultar_por_placa(datos):
+    print("\n--- CONSULTAR ESTADO DE MOTO ---")
+    placa = input("Ingrese la placa a buscar: ").strip().upper()
+
+    moto_encontrada = None
+    for moto in datos["motos"]:
+        if moto["placa"] == placa:
+            moto_encontrada = moto
+            break
+
+    if not moto_encontrada:
+        print("No se encontró ninguna motocicleta con esa placa.")
+        return
+
+    # Buscar nombre del dueño
+    nombre_dueno = "Desconocido"
+    for cliente in datos["clientes"]:
+        if cliente["cedula"] == moto_encontrada["cedula_cliente"]:
+            nombre_dueno = cliente["nombre"]
+            break
+
+    print(f"\nMoto: {moto_encontrada['marca']} ({moto_encontrada['modelo']}) | Placa: {placa}")
+    print(f"Propietario: {nombre_dueno}")
+
+    # Buscar órdenes asociadas a esa placa
+    ordenes_moto = [o for o in datos["ordenes"] if o["placa"] == placa]
+    if not ordenes_moto:
+        print("Estado: Sin órdenes de servicio registradas.")
+    else:
+        for orden in ordenes_moto:
+            print(f" -> Orden #{orden['id_orden']} | Estado: {orden['estado']} | Mecánico: {orden['mecanico']} | Falla: {orden['falla']}")

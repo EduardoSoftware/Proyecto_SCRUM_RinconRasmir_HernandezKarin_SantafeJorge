@@ -1,0 +1,46 @@
+{
+    "clientes": [
+        {
+            "cedula": "1005000398",
+            "nombre": "Eduardo Rincon",
+            "celular": "3249201778"
+        },
+        {
+            "cedula": "9886888398",
+            "nombre": "Anthony Yaitron",
+            "celular": "3202303032"
+        }
+    ],
+    "motos": [
+        {
+            "placa": "QTL76L",
+            "cedula_cliente": "1005000398",
+            "marca": "BYD",
+            "modelo": "2026",
+            "kilometraje": "8500"
+        },
+        {
+            "placa": "MTT07M",
+            "cedula_cliente": "9886888398",
+            "marca": "Hyundai",
+            "modelo": "2013",
+            "kilometraje": "160000"
+        }
+    ],
+    "ordenes": [
+        {
+            "id_orden": 1,
+            "placa": "QTL76L",
+            "falla": "Sonido desconocido en el frenado",
+            "mecanico": "Carlos",
+            "estado": "Recibida"
+        },
+        {
+            "id_orden": 2,
+            "placa": "MTT07M",
+            "falla": "Aceleracion inestable, se apaga en semaforos",
+            "mecanico": "Carlos",
+            "estado": "Recibida"
+        }
+    ]
+}
