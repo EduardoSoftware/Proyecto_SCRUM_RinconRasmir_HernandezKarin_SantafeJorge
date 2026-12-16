@@ -2,7 +2,14 @@
 El proyecto se planifica con el marco de trabajo **SCRUM**. En el primer Sprint se desarrolla un incremento funcional que permite registrar clientes y motos, abrir órdenes de servicio y consultar su estado por placa.
 
 Es una aplicación de consola en **Python** que funciona sin conexión a internet, guarda la información en un archivo **JSON**, muestra mensajes claros y valida las placas para evitar errores y registros duplicados.
-
+## Índice
+- [Integrantes y roles](#integrantes-y-roles)
+- [Visión del proyecto](#visíón-del-proyecto)
+- [Objetivos generales](#objetivos-generales)
+- [Documentación épicas](#documentación)
+- [Historias de usuario](#historia-de-usuario)
+- [Ceremonias de SCRUM](#ceremonias-de-scrum)
+- [Estructura del proyecto](#estructura-del-proyecto)
 ## Integrantes y roles
 
 | Rol | Integrante | Responsabilidad |
