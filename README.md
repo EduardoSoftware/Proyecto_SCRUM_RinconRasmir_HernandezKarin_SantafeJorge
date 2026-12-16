@@ -84,3 +84,29 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 - **Pequeña:** No incluye repuestos, cobros ni cambios de estado.
 - **Testeable:** Se verifica con órdenes con y sin mecánico y con placas existentes e inexistentes.
 
+#### HU-03 · Consultar el estado de una moto por placa y actualizarlo
+
+**Como** recepcionista del mostrador (Laura) y mecánico de taller
+
+**Quiero** buscar una moto por su placa para ver su estado actual, y que el mecánico asignado pueda cambiarlo (Recibida → Diagnóstico → Reparación → Lista → Entregada)
+
+**Para** responder de inmediato “¿Ya está mi moto?”, sin interrumpir el trabajo ni llamar a nadie, y que Don Hernán sepa qué va cada moto.
+
+#### **Criterios de aceptación**
+
+1. Dado que ingresó una placa válida con una orden activa, el sistema muestra el estado actual, el mecánico asignado y la fecha de ingreso.
+2. Dado que soy mecánico, solo puedo cambiar el estado de las motos que tengo asignadas; si intento cambiar otra, el sistema lo impide con un mensaje claro.
+3. Dado que cambio el estado, el sistema solo permite avanzar en el orden del flujo (Recibida → Diagnóstico → Reparación → Lista → Entregada) y rechaza saltos o retrocesos.
+4. Dado que busco una placa mal escrita o inexistente, el sistema muestra un mensaje comprensible para alguien poco familiarizado con computadores, sin errores técnicos.
+5. Dado que cambio un estado y cierro el programa, al reabrirlo el nuevo estado sigue guardado.
+
+**Prioridad**: Alta - **Estimación:** 8 puntos
+
+#### Chequeo INVEST
+
+- **Independiente:** depende de que existan órdenes, pero su valor (consultar y actualizar) se entrega por sí solo.
+- **Negociable:** la presentación de pantalla y la forma de identificar al mecánico se pueden ajustar.
+- **Valiosa:** acaba con las llamadas de clientes y da visibilidad del avance real.
+- **Estimable:** flujo lineal de cinco estados con una regla de permisos.
+- **Pequeña:** deja fuera historial, repuestos y reportes (Sprint 2).
+- **Testeable:** cada transición válida, inválida y de permisos se prueba de forma directa.
