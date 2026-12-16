@@ -270,3 +270,96 @@ En esta segunda revisión, el equipo verificó el estado del tablero después de
 * **Product Backlog:** las 4 historias de usuario documentadas (HU-01 a HU-04), organizadas dentro de 9 épicas.
 * **Sprint Backlog:** las 4 historias comprometidas para el Sprint y la tarea de documentación del Product Owner.
 * **Incremento:** software desarrollado por etapas: repositorio inicializado el 14 de diciembre; programa (`main.py`, `gestion.py`, `persistencia.py` y `validaciones.py`) desarrollado por Eduardo Rincon el 15 de diciembre; y documentación de las historias por Karin Hernández. El resultado es un programa de consola para registrar clientes y motos, crear órdenes y consultar por placa.
+
+## Estructura del proyecto
+```text
+    Proyecto_SCRUM_RinconRasmir_HernandezKarin_SantafeJorge/
+    ├── main.py                # Punto de entrada y menú principal
+    ├── modulos/
+    │   ├── __init__.py        # Define la carpeta como paquete de Python
+    │   ├── gestion.py         # Registro de clientes, motos, órdenes y consultas
+    │   ├── persistencia.py    # Carga y guardado de datos en JSON
+    │   └── validaciones.py    # Validación de cédulas y placas
+    ├── datos/
+    │   └── taller.json        # Información guardada del taller
+    ├── images/                # Capturas del tablero y de los Daily Standups
+    ├── .gitignore             # Archivos que Git no debe incluir
+    └── README.md              # Documentación del proyecto
+```
+## Git Graph
+![gitgraph](images/git-graph.png)
+
+## Cómo ejecutar
+
+Requiere Python 3. Desde la raíz del proyecto:
+
+```bash
+python main.py
+```
+
+**Menú interactivo:**
+
+```text
+==========================================
+   TALLER MOTORÁPIDO - GESTIÓN DE TALLER
+==========================================
+1. Registrar cliente
+2. Registrar motocicleta
+3. Crear orden de servicio
+4. Consultar estado por placa
+5. Salir
+==========================================
+```
+
+## Descripción de los archivos
+
+### `modulos/persistencia.py`: almacenamiento de datos
+Guarda y lee la información en `datos/taller.json`.
+
+| Función | Descripción |
+|---|---|
+| `cargar_datos()` | Lee el archivo JSON; si no existe, devuelve las listas vacías |
+| `guardar_datos(datos)` | Escribe la información en el archivo JSON |
+
+El archivo contiene tres listas: `clientes`, `motos` y `ordenes`. Ejemplo con datos ficticios:
+
+```python
+# Cliente
+{"cedula": "123456789", "nombre": "Ana Pérez", "celular": "3000000000"}
+# Moto
+{
+    "placa": "ABC12D",
+    "cedula_cliente": "123456789",
+    "marca": "Yamaha",
+    "modelo": "2022",
+    "kilometraje": "15000",
+}
+# Orden
+{
+    "id_orden": 1,
+    "placa": "ABC12D",
+    "falla": "Ruido al frenar",
+    "mecanico": "Carlos",
+    "estado": "Recibida",
+}
+```
+
+### `modulos/validaciones.py`: validaciones
+
+| Función | Descripción |
+|---|---|
+| `cedula_existe(datos, cedula)` | Verifica si la cédula ya está registrada |
+| `validar_formato_placa(placa)` | Verifica el formato de 3 letras, 2 números y 1 letra |
+| `placa_existe(datos, placa)` | Verifica si la placa ya está registrada |
+
+### `modulos/gestion.py`: lógica del taller
+
+| Función | Descripción |
+|---|---|
+| `registrar_cliente(datos)` | Registra un cliente con cédula, nombre y celular |
+| `registrar_moto(datos)` | Registra una moto y la asocia a un cliente |
+| `crear_orden(datos)` | Abre una orden y asigna un mecánico (Carlos, Andrés o Mateo) |
+| `consultar_por_placa(datos)` | Muestra la moto, su propietario y sus órdenes |
+
+### `main.py`: punto de entrada
+Carga los datos, muestra el menú con `mostrar_menu()` y ejecuta en `main()` la opción elegida.
