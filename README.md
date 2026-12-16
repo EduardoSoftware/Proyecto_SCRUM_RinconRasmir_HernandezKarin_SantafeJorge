@@ -110,3 +110,30 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 - **Estimable:** flujo lineal de cinco estados con una regla de permisos.
 - **Pequeña:** deja fuera historial, repuestos y reportes (Sprint 2).
 - **Testeable:** cada transición válida, inválida y de permisos se prueba de forma directa.
+
+#### HU-04 · Guardar la información sin depender de internet
+
+**Como** dueño del taller (Don Hernán)
+
+**Quiero** que toda la información del sistema (clientes, motos y órdenes) se guarde automáticamente en un archivo del computador
+
+**Para** no perder nunca un dato, aunque se cierre el programa, se apague el equipo o se caiga el internet
+
+#### **Criterios de aceptación**
+
+1. Dado que registro o modifico un cliente, una moto o una orden, el sistema lo guarda de inmediato en el archivo JSON, sin que yo tenga que pedirlo.
+2. Dado que cierro el programa (o el computador se apaga) y lo vuelvo a abrir, todos los datos siguen ahí, tal como los dejé.
+3. Dado que no hay conexión a internet, el sistema funciona igual, porque todo se guarda y se lee localmente.
+4. Dado que es la primera vez que se ejecuta y el archivo JSON no existe, el sistema lo crea vacío y arranca sin errores.
+5. Dado que el archivo está dañado o no se puede leer, el sistema muestra un mensaje claro, sin errores técnicos, y no borra ni sobrescribe los datos existentes.
+
+**Prioridad**: Alta - **Estimación:** 3 puntos
+
+#### Chequeo INVEST
+
+- **Independiente:** es la base técnica de las demás historias y no depende de ninguna.
+- **Negociable:** el nombre, la ubicación del archivo y si se hace copia de respaldo se pueden discutir con Don Hernán.
+- **Valiosa:** resuelve directamente el problema de las hojas que se pierden y la exigencia de "no perder la información".
+- **Estimable:** es una lectura y escritura de JSON con manejo de errores, de alcance claro.
+- **Pequeña:** no incluye copias de seguridad en la nube ni exportaciones.
+- **Testeable:** se prueba cerrando el programa, borrando el archivo y corrompiéndolo a propósito.
