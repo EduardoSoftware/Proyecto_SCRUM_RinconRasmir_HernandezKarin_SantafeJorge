@@ -1,17 +1,35 @@
 # Proyecto SCRUM - MotoRápido
+El proyecto se planifica con el marco de trabajo **SCRUM**. En el primer Sprint se desarrolla un incremento funcional que permite registrar clientes y motos, abrir órdenes de servicio y consultar su estado por placa.
 
-# VISIÓN DEL PROYECTO
+Es una aplicación de consola en **Python** que funciona sin conexión a internet, guarda la información en un archivo **JSON**, muestra mensajes claros y valida las placas para evitar errores y registros duplicados.
+## Índice
+- [Integrantes y roles](#integrantes-y-roles)
+- [Visión del proyecto](#visíón-del-proyecto)
+- [Objetivos generales](#objetivos-generales)
+- [Documentación épicas](#documentación)
+- [Historias de usuario](#historia-de-usuario)
+- [Ceremonias de SCRUM](#ceremonias-de-scrum)
+- [Estructura del proyecto](#estructura-del-proyecto)
+## Integrantes y roles
+
+| Rol | Integrante | Responsabilidad |
+|---|---|---|
+| Product Owner | Karin Yarely Hernández Hormiga | Representa a Don Hernán, mantiene y prioriza el Product Backlog, y acepta o rechaza las historias de usuario en la Sprint Review. |
+| Scrum Master | Jorge Andres Santafe Guerrero | Facilita las ceremonias de SCRUM, registra los impedimentos y ayuda a resolverlos. |
+| Equipo de desarrollo | Rasmir Eduardo Rincon Torrado| Construye en Python el incremento funcional del Sprint 1. |
+
+
+## Visíón del proyecto
 
 Desarrollar un sistema de gestión para el taller de motos MotoRápido que permita digitalizar el registro de clientes, motocicletas y órdenes de servicio, facilitando el seguimiento del estado de cada reparación y la asignación de mecánicos.
 El sistema busca reemplazar el registro manual en cuadernos, evitar la pérdida de información y mejorar la atención al cliente, permitiendo a Don Hernán y su equipo administrar el taller de manera organizada, sencilla y eficiente.
 
-# OBJETIVOS GENERALES
+## Objetivos generales
 
 Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoRápido, utilizando Python y almacenamiento en archivos JSON, que permita registrar clientes, motocicletas y órdenes de servicio, consultar el estado de las reparaciones y organizar la información del taller sin depender de conexión a internet.
 
-# DOCUMENTACION 
+## Documentación
 
----
 | Código | Categoría / Módulo         | Épica                          | Descripción                                                                                                    | Prioridad |
 | ------ | -------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------- | --------- |
 | E1     | Registro y administración  | Gestión de clientes            | Registrar y consultar los datos personales de los clientes.                                                    | ALTA      |
@@ -26,9 +44,7 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 
 
 
-## HISTORIA DE USUARIO
-
----
+## Historia de usuario
 
 #### HU-01 · Registrar cliente y moto
 
@@ -56,7 +72,7 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 - **Estimable:** Alcance acotado (dos entidades, validaciones y persistencia).
 - **Pequeña (Small):** cabe en el sprint junto con las otras dos.
 - **Testeable:** Cada criterio se puede probar con datos válidos e inválidos.
-
+---
 #### HU-02 · Abrir orden de servicio y asignar mecánico
 
 **Como** recepcionista del mostrador (Laura)
@@ -83,7 +99,7 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 - **Estimable:** Una entidad nueva con reglas simples.
 - **Pequeña:** No incluye repuestos, cobros ni cambios de estado.
 - **Testeable:** Se verifica con órdenes con y sin mecánico y con placas existentes e inexistentes.
-
+---
 #### HU-03 · Consultar el estado de una moto por placa y actualizarlo
 
 **Como** recepcionista del mostrador (Laura) y mecánico de taller
@@ -110,9 +126,8 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 - **Estimable:** flujo lineal de cinco estados con una regla de permisos.
 - **Pequeña:** deja fuera historial, repuestos y reportes (Sprint 2).
 - **Testeable:** cada transición válida, inválida y de permisos se prueba de forma directa.
-
+---
 #### HU-04 · Guardar la información sin depender de internet
-
 **Como** dueño del taller (Don Hernán)
 
 **Quiero** que toda la información del sistema (clientes, motos y órdenes) se guarde automáticamente en un archivo del computador
@@ -139,6 +154,9 @@ Diseñar y desarrollar un sistema de gestión de órdenes de servicio para MotoR
 - **Testeable:** se prueba cerrando el programa, borrando el archivo y corrompiéndolo a propósito.
 **MotoRápido** es un sistema de gestión de órdenes de servicio para el taller de motos de Don Hernán. Busca reemplazar el cuaderno donde hoy se registran las motos, que puede mojarse, perderse o resultar ilegible, y facilitar la respuesta a la pregunta más frecuente de los clientes: «¿Ya está mi moto?».
 
+# Proyecto SCRUM - MotoRápido
+**MotoRápido** es un sistema de gestión de órdenes de servicio para el taller de motos de Don Hernán. Busca reemplazar el cuaderno donde hoy se registran las motos, que puede mojarse, perderse o resultar ilegible, y facilitar la respuesta a la pregunta más frecuente de los clientes: «¿Ya está mi moto?».
+
 El proyecto se planifica con el marco de trabajo **SCRUM**. En el primer Sprint se desarrolla un incremento funcional que permite registrar clientes y motos, abrir órdenes de servicio y consultar su estado por placa.
 
 Es una aplicación de consola en **Python** que funciona sin conexión a internet, guarda la información en un archivo **JSON**, muestra mensajes claros y valida las placas para evitar errores y registros duplicados.
@@ -150,3 +168,205 @@ Es una aplicación de consola en **Python** que funciona sin conexión a interne
 | Product Owner | Karin Yarely Hernández Hormiga | Representa a Don Hernán, mantiene y prioriza el Product Backlog, y acepta o rechaza las historias de usuario en la Sprint Review. |
 | Scrum Master | Jorge Andres Santafe Guerrero | Facilita las ceremonias de SCRUM, registra los impedimentos y ayuda a resolverlos. |
 | Equipo de desarrollo | Rasmir Eduardo Rincon Torrado| Construye en Python el incremento funcional del Sprint 1. |
+
+# Ceremonias de SCRUM
+## Sprint Planing
+
+Reunión inicial sprint 1, en la que el equipo revisó las epicas e historias de usuario del Product Backlog, definió el objetivo del sprint (Sprint Goal), selecciono las historias a las que se comprometio y se divieron en tareas al responsable de desarrollo.
+
+## Historias comprometidas
+- Registrar el cliente y su moto.
+- Abrir una orden de servicio.
+- Consultar el estado de una moto por placa.
+
+# Daily Standups
+
+## Daily 1 [15 de diciembre del 2026]
+| Integrante | ¿Qué hizo? | ¿Qué hará? 
+|---|---|---|
+| Karin Yarely Hernández Hormiga (Product Owner) | Definio la vision y objetivos a cumplir |Despues realizara la épicas e historias de usuario | 
+| Jorge Andres Santafe Guerrero (Scrum Master) |La creacíon inicial del tablero en GitHub Project |En la proxima daily revisar las historias de usuario| |
+| Rasmir Eduardo Rincon Torrado (Desarrollo) |Creación del repositorio de GitHub | Creación del archivo.gitignore | 
+
+![daily-1](images/product-owner-daily1.png)
+![daily-1](images/scrum-master-daily1.webp)
+![daily-1](images/development-daily-1.webp)
+![daily-1](images/daily1-reunion.webp)
+
+## Daily 2 [15 de diciembre del 2026]
+| Integrante | ¿Qué hizo? | ¿Qué hará? 
+|---|---|---|
+| Karin Yarely Hernández Hormiga (Product Owner) | Definio las epicas e historias de usuario |Agregarla la información al README y backlog | 
+| Jorge Andres Santafe Guerrero (Scrum Master) |Asignarle las tareas a realizar al desarrolador  | Socializar si las funcionalidades que se estan ejecutando|
+| Rasmir Eduardo Rincon Torrado (Desarrollo) |Empezo realizando las tareas del primer sprint HU-04 y HU-01 ya que tenian una prioridad XL(Alta)| Socializar sobre las funcionalidades que creo
+
+![daily-2](images/product-owner-daily2-commit.png)
+![daily-2](images/product-owner-daily2.png)
+![daily-2](images/scrum-master-daily2.png)
+![daily-2](images/scrum-master-calendar-daily2.png)
+![daily-2](images/development-daily2.png)
+![daily-2](images/development-comment-daily2.png)
+![daily-2](images/development-branch-daily2.webp)
+![daily-2](images/development-commit-daily2.png)
+![daily-2](images/development-gitignore-daily2.png)
+
+## Daily 3 [16 de diciembre del 2026]
+| Integrante | ¿Qué hizo? | ¿Qué hará? 
+|---|---|---|
+| Karin Yarely Hernández Hormiga (Product Owner) | Revisión de avances del proyecto| 
+| Jorge Andres Santafe Guerrero (Scrum Master) |Supervisión de avances en las tareas | 
+| Rasmir Eduardo Rincon Torrado (Desarrollo) |Completar las nuevas tareas asignadas| 
+![daily3](images/scrum-master-daily3.png)
+![daily3](images/development-daily3.webp)
+![daily3](images/scrum-master-daily3.webp)
+![daily3](images/development-done-daily3.webp)
+![daily3](images/done-task.png)
+## Sprint Review 1
+Durante el Sprint 1, el equipo registró sus avances en los Daily Standups y en el tablero de GitHub Projects. Se creó el repositorio, se documentaron la visión, las épicas y las historias de usuario, y se desarrolló el programa (`main.py`, `gestion.py`, `persistencia.py` y `validaciones.py`), que registra clientes y motos, crea órdenes de servicio, consulta por placa y guarda la información en JSON.
+
+Al cierre, HU-04 figura como terminada en el tablero, HU-01 y HU-02 continúan en progreso y HU-03 permanece en el Backlog.
+![metricas](images/graph-sprint1.png)
+
+**Métricas del Sprint**
+
+* Tareas planificadas: 5 (6 puntos).
+* Tareas terminadas: 2 (3 puntos).
+* Velocidad: 3 puntos.
+* Tasa de terminado: 50 % en puntos (3 de 6) y 40 % en tareas (2 de 5).
+
+**Feedback recibido:** la principal limitación fue el tiempo disponible, ya que el proyecto se desarrolló en 3 días.
+
+### Sprint Retrospective
+* **Lo que salió bien:** se creó el repositorio, se documentaron la visión, las épicas y las historias de usuario, y se construyó un programa con las funciones principales de registro y consulta. El trabajo se organizó según los roles y se hizo seguimiento en el tablero.
+* **Lo que se puede mejorar:** la administración del tiempo, ya que el proyecto se desarrolló en 3 días y quedaron actividades sin terminar. También se deben probar los criterios de aceptación.
+* **Cómo se va a resolver:** se priorizarán las tareas pendientes y se ajustará el compromiso al tiempo disponible.
+* **Acciones para el próximo Sprint:**
+  1. Distribuir las tareas y sus fechas límite desde el inicio.
+  2. Comprometer solo lo que se pueda terminar en el tiempo disponible.
+  3. Reservar un espacio para pruebas antes del cierre.
+  4. Actualizar el tablero cada vez que cambie el estado de una tarea.
+* **Métricas:** velocidad de 3 puntos y tasa de terminado del 50 % (3 de 6 puntos, según el tablero).
+* **Conclusión:** el Sprint permitió construir una base del sistema, pero el tiempo disponible no alcanzó para completar todo lo planificado.
+
+## Sprint Review 2
+En esta segunda revisión, el equipo verificó el estado del tablero después de continuar con las actividades pendientes. Las 5 tareas planificadas figuran como terminadas: HU-01, HU-02, HU-03, HU-04 y el trabajo del Product Owner.
+
+![sprint2](images/graph-sprint2.png) 
+
+**Métricas al cierre**
+
+* Tareas planificadas: 5 (6 puntos).
+* Tareas terminadas: 5 (6 puntos).
+* Velocidad: 6 puntos.
+* Tasa de terminado: 100 % (6 de 6 puntos).
+
+**Feedback recibido:** La principal limitación, ya que el proyecto se desarrolló en 3 días. Para una próxima ocasión, se propone disponer de más tiempo para el desarrollo del proyecto.
+
+## Sprint Retrospective
+
+* **Lo que salió bien:** se creó el repositorio, se documentaron la visión, las épicas y las historias de usuario, y se construyó un programa con funciones de registro y consulta. El trabajo se organizó según los roles y las 5 tareas figuran como terminadas en el tablero.
+* **Lo que se puede mejorar:** la administración del tiempo.
+* **Acciones para una próxima ocasión:**
+  1. Disponer de más tiempo para el desarrollo del proyecto.
+  2. Actualizar el tablero a medida que avance el trabajo.
+* **Métricas según el tablero:** velocidad de 6 puntos y tasa de terminado del 100 % (6 de 6 puntos).
+* **Conclusión:** el equipo cerró las tareas en el tablero y construyó una base del sistema. El tiempo fue la principal limitación del proyecto.
+
+## Artefactos SCRUM
+
+* **Product Backlog:** las 4 historias de usuario documentadas (HU-01 a HU-04), organizadas dentro de 9 épicas.
+* **Sprint Backlog:** las 4 historias comprometidas para el Sprint y la tarea de documentación del Product Owner.
+* **Incremento:** software desarrollado por etapas: repositorio inicializado el 14 de diciembre; programa (`main.py`, `gestion.py`, `persistencia.py` y `validaciones.py`) desarrollado por Eduardo Rincon el 15 de diciembre; y documentación de las historias por Karin Hernández. El resultado es un programa de consola para registrar clientes y motos, crear órdenes y consultar por placa.
+
+## Estructura del proyecto
+```text
+    Proyecto_SCRUM_RinconRasmir_HernandezKarin_SantafeJorge/
+    ├── main.py                # Punto de entrada y menú principal
+    ├── modulos/
+    │   ├── __init__.py        # Define la carpeta como paquete de Python
+    │   ├── gestion.py         # Registro de clientes, motos, órdenes y consultas
+    │   ├── persistencia.py    # Carga y guardado de datos en JSON
+    │   └── validaciones.py    # Validación de cédulas y placas
+    ├── datos/
+    │   └── taller.json        # Información guardada del taller
+    ├── images/                # Capturas del tablero y de los Daily Standups
+    ├── .gitignore             # Archivos que Git no debe incluir
+    └── README.md              # Documentación del proyecto
+```
+## Git Graph
+![gitgraph](images/git-graph.png)
+
+## Cómo ejecutar
+
+Requiere Python 3. Desde la raíz del proyecto:
+
+```bash
+python main.py
+```
+
+**Menú interactivo:**
+
+```text
+==========================================
+   TALLER MOTORÁPIDO - GESTIÓN DE TALLER
+==========================================
+1. Registrar cliente
+2. Registrar motocicleta
+3. Crear orden de servicio
+4. Consultar estado por placa
+5. Salir
+==========================================
+```
+
+## Descripción de los archivos
+
+### `modulos/persistencia.py`: almacenamiento de datos
+Guarda y lee la información en `datos/taller.json`.
+
+| Función | Descripción |
+|---|---|
+| `cargar_datos()` | Lee el archivo JSON; si no existe, devuelve las listas vacías |
+| `guardar_datos(datos)` | Escribe la información en el archivo JSON |
+
+El archivo contiene tres listas: `clientes`, `motos` y `ordenes`. Ejemplo con datos ficticios:
+
+```python
+# Cliente
+{"cedula": "123456789", "nombre": "Ana Pérez", "celular": "3000000000"}
+# Moto
+{
+    "placa": "ABC12D",
+    "cedula_cliente": "123456789",
+    "marca": "Yamaha",
+    "modelo": "2022",
+    "kilometraje": "15000",
+}
+# Orden
+{
+    "id_orden": 1,
+    "placa": "ABC12D",
+    "falla": "Ruido al frenar",
+    "mecanico": "Carlos",
+    "estado": "Recibida",
+}
+```
+
+### `modulos/validaciones.py`: validaciones
+
+| Función | Descripción |
+|---|---|
+| `cedula_existe(datos, cedula)` | Verifica si la cédula ya está registrada |
+| `validar_formato_placa(placa)` | Verifica el formato de 3 letras, 2 números y 1 letra |
+| `placa_existe(datos, placa)` | Verifica si la placa ya está registrada |
+
+### `modulos/gestion.py`: lógica del taller
+
+| Función | Descripción |
+|---|---|
+| `registrar_cliente(datos)` | Registra un cliente con cédula, nombre y celular |
+| `registrar_moto(datos)` | Registra una moto y la asocia a un cliente |
+| `crear_orden(datos)` | Abre una orden y asigna un mecánico (Carlos, Andrés o Mateo) |
+| `consultar_por_placa(datos)` | Muestra la moto, su propietario y sus órdenes |
+
+### `main.py`: punto de entrada
+Carga los datos, muestra el menú con `mostrar_menu()` y ejecuta en `main()` la opción elegida.
